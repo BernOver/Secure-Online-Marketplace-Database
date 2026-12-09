@@ -62,15 +62,23 @@ The demo rolls back its changes.
 
 ## Run the tests
 
-Use the same owner connection. Each script switches to the role it tests.
-Run each file in the SQL Editor or use these commands.
+Run the 12 numbered files in `tests/` in order as `neondb_owner`.
+Each file switches to its test role and rolls back its changes.
+
+In the Neon SQL Editor, run one file at a time. Look for `passed = true`.
+With psql, run each file from the repository folder. Here is the first command.
 
 ```sh
-psql -X -v ON_ERROR_STOP=1 -f tests/authorized.sql
-psql -X -v ON_ERROR_STOP=1 -f tests/denied.sql
+psql -X -v ON_ERROR_STOP=1 -f tests/01_seller_one.sql
 ```
 
-- Expect `PASS authorized`. This checks the catalog, checkout, seller fulfillment, case updates, and an admin audit event.
-- Expect `PASS denied`. This checks hidden orders and payment references, blocked admin calls, blocked messages, invalid quantities, and case isolation.
+| Tests | Expected result |
+| --- | --- |
+| 01–03 | A seller edits their listing. A buyer places an order. A seller reads their order item. Each test finds one matching row. |
+| 04–06 | The buyer sees two messages. The support agent sees one assigned case. The auditor sees one audit event. |
+| 07–08 | A seller cannot change another seller’s listing. A buyer cannot see another buyer’s order. Both counts are zero. |
+| 09 | The buyer cannot change a row policy. Expect permission error code `42501`. |
+| 10–11 | An unassigned case and another buyer’s messages stay hidden. Both counts are zero. |
+| 12 | The auditor cannot delete an audit event. Expect permission error code `42501`. |
 
-Both tests roll back their changes. An unexpected result raises an error.
+Tests 09 and 12 catch the expected error. Each reports a pass when access is denied.
