@@ -9,12 +9,9 @@ The marketplace uses a two-tier architecture. The SQL client sends requests dire
 
 ## Setup
 
-Create A new neon database
-as neondb_owner
-1. Run 01_Create_Database.sql to create tables, roles apply the appropriate RBAC
-2. Run 02_Sythetic_data to populate database with synthetic data
-3. Run 03_security to set up auditing
-Run setup once. Stop if a file reports an error.
+Create a fresh Neon project. Open the SQL Editor for `neondb` as `neondb_owner`.
+Run the full contents of `sql/database_setup.sql` once.
+It creates the tables and roles, loads the sample data, and sets up security and auditing.
 
 ## Run the demo
 
