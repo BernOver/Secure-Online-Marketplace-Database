@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+.pgpass
+pgpass.conf
+*.pem
+*.key
+*.p12
+*.dump
+*.backup
+*.log
