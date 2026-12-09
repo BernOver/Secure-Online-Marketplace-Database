@@ -9,12 +9,11 @@ The marketplace uses a two-tier architecture. The SQL client sends requests dire
 
 ## Setup
 
-Create a fresh Neon project. Open the SQL Editor for `neondb` as `neondb_owner`.
-Run the full contents of `sql/database_setup.sql` once.
+Create a fresh Neon project. Open the SQL Editor as neondb_owner
+Run sql/database_setup.sql
 It creates the tables and roles, loads the sample data, and sets up security and auditing.
 
 ## Run the demo
-
 
 
 Expect listings 100 and 102. Buyer One orders two notebooks for 2,400 cents total.
